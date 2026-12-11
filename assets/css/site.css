@@ -342,3 +342,4 @@ html,body{overflow-x:hidden}
 @keyframes ospin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.orbitfig *{animation:none!important}.orbitfig .o-pk{display:none}}
 @media(max-width:600px){.orbitfig{min-height:380px}}
+footer .namenote{font-size:.78rem;line-height:1.55;color:var(--dim);border-top:1px solid var(--line);padding-top:20px;margin:36px 0 0;max-width:none}footer .namenote b{color:var(--muted)}
