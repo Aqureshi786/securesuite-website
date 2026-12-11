@@ -18,7 +18,7 @@
   var sn=document.querySelectorAll('.subnav a');
   if(sn.length&&'IntersectionObserver' in window){
     var map={};sn.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){sn.forEach(function(a){a.classList.remove('on')});var a=map[e.target.id];if(a){a.classList.add('on');a.scrollIntoView({block:'nearest',inline:'center'})}}})},{rootMargin:'-40% 0px -55% 0px'});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){sn.forEach(function(a){a.classList.remove('on')});var a=map[e.target.id];if(a){a.classList.add('on');var w=a.parentNode;if(w&&w.scrollWidth>w.clientWidth)w.scrollTo({left:a.offsetLeft-(w.clientWidth-a.offsetWidth)/2,behavior:'smooth'})}}})},{rootMargin:'-40% 0px -55% 0px'});
     Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
   }
   // demo form
